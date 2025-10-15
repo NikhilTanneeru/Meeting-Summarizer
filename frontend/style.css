@@ -1,0 +1,201 @@
+/* 🎨 General Theme */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #7b4397, #dc2430);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+.container {
+  text-align: center;
+  width: 90%;
+  max-width: 800px;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+}
+
+.subtitle {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin-bottom: 2rem;
+}
+
+/* 🪄 Upload Section */
+.upload-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+.upload-card:hover {
+  transform: translateY(-3px);
+}
+
+.file-label {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  background: #fff;
+  color: #dc2430;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.file-label:hover {
+  background: #f0f0f0;
+}
+
+button {
+  background: linear-gradient(135deg, #ff4081, #f50057);
+  border: none;
+  padding: 0.8rem 1.5rem;
+  color: white;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #f50057, #ff1744);
+}
+
+#status {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+/* ⏳ Spinner */
+.spinner {
+  margin: 1rem auto;
+  border: 4px solid rgba(255,255,255,0.2);
+  border-top: 4px solid #fff;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  animation: spin 1s linear infinite;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 📋 Result Section */
+.result-card {
+  background: rgba(255,255,255,0.1);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: left;
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+}
+
+.result-card h3 {
+  color: #ffeb3b;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 0.4rem;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+
+/* 💬 Feedback Section */
+.feedback-card {
+  background: rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.stars {
+  display: flex;
+  justify-content: center;
+  margin: 0.5rem 0;
+}
+
+.star {
+  font-size: 2rem;
+  color: #ccc;
+  cursor: pointer;
+  margin: 0 0.2rem;
+  transition: transform 0.2s ease, color 0.3s ease;
+}
+.stars {
+  font-size: 2rem;
+  color: #ccc;
+  cursor: pointer;
+  user-select: none;
+}
+
+.star.selected {
+  color: #ffd700;
+  text-shadow: 0 0 10px #ffdd33;
+}
+
+.star:hover,
+.star.active {
+  color: gold;
+  transform: scale(1.2);
+}
+
+textarea {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  padding: 0.7rem;
+  font-family: "Poppins", sans-serif;
+  resize: none;
+  margin: 1rem 0;
+}
+
+#feedbackStatus {
+  margin-top: 0.5rem;
+  color: #ffee58;
+  font-weight: 500;
+}
+
+/* 📱 Responsive */
+@media (max-width: 600px) {
+  h1 { font-size: 1.8rem; }
+  button, .file-label { width: 100%; }
+}
+
+
+pre#transcript {
+  white-space: pre-wrap;       /* Wrap long lines */
+  word-wrap: break-word;       /* Ensure words break if too long */
+  max-height: 300px;           /* Optional: limit height */
+  overflow-y: auto;            /* Add vertical scroll if content is too long */
+  padding: 10px;               /* Nice padding */
+  background-color: #f7f7f7;  /* Optional: light background */
+  border: 1px solid #ddd;      /* Optional: border */
+  border-radius: 6px;          /* Rounded corners */
+}

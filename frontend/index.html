@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <title>AI Meeting Summarizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🎧 AI Meeting Summarizer</h1>
+    <p class="subtitle">Upload your meeting audio and get a smart summary, key decisions, and action items instantly.</p>
+
+    <div class="upload-card">
+      <label class="file-label" for="audioFile">
+        <span>📂 Choose an Audio File</span>
+        <input id="audioFile" type="file" accept="audio/*" hidden>
+      </label>
+      <br>
+      <button id="uploadBtn">✨ Upload & Summarize</button>
+      <div id="spinner" class="spinner hidden"></div>
+      <p id="status"></p>
+    </div>
+
+    <div id="result" class="hidden">
+      <div class="result-card">
+        <h3>📝 Summary</h3>
+        <p id="summary"></p>
+      </div>
+      <div class="result-card">
+        <h3>✅ Key Decisions</h3>
+        <ul id="decisions"></ul>
+      </div>
+      <div class="result-card">
+        <h3>📌 Action Items</h3>
+        <ul id="actions"></ul>
+      </div>
+      <div class="result-card">
+        <h3>💬 Full Transcript</h3>
+        <p id="transcript"></p>
+      </div>
+    </div>
+
+    <div class="feedback-card">
+      <h3>💭 Feedback</h3>
+      <p>How was your experience using the AI Summarizer?</p>
+      <div class="stars">
+        <span class="star" data-val="1">★</span>
+        <span class="star" data-val="2">★</span>
+        <span class="star" data-val="3">★</span>
+        <span class="star" data-val="4">★</span>
+        <span class="star" data-val="5">★</span>
+      </div>
+      <textarea id="feedbackText" placeholder="Share your thoughts..."></textarea>
+      <button id="submitFeedback">Send Feedback</button>
+      <p id="feedbackStatus"></p>
+    </div>
+  </div>
+
+  <script>
+    const uploadBtn = document.getElementById('uploadBtn');
+    const fileInput = document.getElementById('audioFile');
+    const status = document.getElementById('status');
+    const spinner = document.getElementById('spinner');
+    const fileLabelSpan = document.querySelector('.file-label span');
+
+    // Display selected file name
+    fileInput.onchange = () => {
+      const file = fileInput.files[0];
+      if (file) {
+        fileLabelSpan.textContent = `📂 ${file.name}`;
+      } else {
+        fileLabelSpan.textContent = '📂 Choose an Audio File';
+      }
+    };
+
+    uploadBtn.onclick = async () => {
+      const file = fileInput.files[0];
+      if (!file) return alert('Please select an audio file first.');
+
+      spinner.classList.remove('hidden');
+      status.textContent = 'Analyzing your meeting... This may take a moment ⏳';
+      const form = new FormData();
+      form.append('file', file, file.name);
+
+      try {
+        const res = await fetch('/api/upload', { method: 'POST', body: form });
+        const data = await res.json();
+
+        document.getElementById('summary').textContent = data.summary || '—';
+
+        const decisionsEl = document.getElementById('decisions');
+        decisionsEl.innerHTML = '';
+        (data.decisions || []).forEach(d => {
+          const li = document.createElement('li');
+          li.textContent = d;
+          decisionsEl.appendChild(li);
+        });
+
+        const actionsEl = document.getElementById('actions');
+        actionsEl.innerHTML = '';
+        (data.action_items || []).forEach(a => {
+          const li = document.createElement('li');
+          li.textContent = `${a.task || ''}${a.assignee ? ' — ' + a.assignee : ''}${a.due_date ? ' (due: ' + a.due_date + ')' : ''}`;
+          actionsEl.appendChild(li);
+        });
+
+        document.getElementById('transcript').textContent = data.transcript || '';
+        document.getElementById('result').classList.remove('hidden');
+        status.textContent = '✅ Done! Summary ready.';
+      } catch (err) {
+        console.error(err);
+        alert('Something went wrong.');
+        status.textContent = '❌ Failed.';
+      } finally {
+        spinner.classList.add('hidden');
+      }
+    };
+
+    // ⭐ Feedback System
+    const stars = document.querySelectorAll(".star");
+    let rating = 0;
+
+    stars.forEach((star, idx) => {
+      star.addEventListener("click", () => {
+        rating = idx + 1;
+        updateStars();
+      });
+    });
+
+    function updateStars() {
+      stars.forEach((s, i) => {
+        s.classList.toggle("selected", i < rating);
+      });
+    }
+
+    document.getElementById('submitFeedback').onclick = () => {
+      const rating = document.querySelector('.star.active')?.dataset.val;
+      const text = document.getElementById('feedbackText').value;
+      if (!rating && !text) return alert('Please provide feedback.');
+      document.getElementById('feedbackStatus').textContent = '✨ Thanks for your feedback!';
+    };
+  </script>
+</body>
+</html>
